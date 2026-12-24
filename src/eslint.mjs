@@ -14,18 +14,18 @@ const colorUtility =
 const palette =
   '(slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)'
 
-export const m3eTokens = [
+export const expressivenessTokens = [
   ...inClasses(
     `${start}${colorUtility}-(${palette}-[0-9]+|white|black)`,
     'Use an M3 color role, such as bg-primary-container with text-on-primary-container.',
   ),
   {
     selector: 'Literal[value=/#[0-9a-fA-F]{6}/]:not(JSXAttribute[name.name="primary"] > Literal)',
-    message: 'Use an M3 color role. Seed colors belong on <M3eProvider primary="#..." />.',
+    message: 'Use an M3 color role. Seed colors belong on <ExpressivenessProvider primary="#..." />.',
   },
   {
     selector: 'TemplateElement[value.raw=/#[0-9a-fA-F]{6}/]',
-    message: 'Use an M3 color role. Seed colors belong on <M3eProvider primary="#..." />.',
+    message: 'Use an M3 color role. Seed colors belong on <ExpressivenessProvider primary="#..." />.',
   },
   ...inClasses(
     `${start}dark:${colorUtility}-`,
@@ -72,7 +72,7 @@ const restrictedImports = (extra = []) => [
  * Returns flat ESLint config objects enforcing M3 Expressive tokens and
  * component conventions.
  */
-export function createM3eEslintConfig({
+export function createExpressivenessEslintConfig({
   appFiles = ['src/**/*.{ts,tsx}'],
   componentFiles = ['**/components/{expressiveness,m3e}/**/*.{ts,tsx}'],
   showcaseFiles = ['src/showcase/**/*.{ts,tsx}'],
@@ -93,7 +93,7 @@ export function createM3eEslintConfig({
       files: appFiles,
       ignores: [...componentFiles, ...ignores],
       rules: {
-        'no-restricted-syntax': ['error', ...m3eTokens],
+        'no-restricted-syntax': ['error', ...expressivenessTokens],
         'no-restricted-imports': restrictedImports(rawM3Only),
       },
     },

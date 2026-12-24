@@ -19,7 +19,7 @@ matraic/m3e
   https://github.com/matraic/m3e
   Pressed-state controller, shape library and clip-path sampling
   (ripple.tsx, shape-library.ts), circular and linear progress styles
-  (m3e.css), button group behavior (use-standard-group.ts). The shape outlines are
+  (expressiveness.css), button group behavior (use-standard-group.ts). The shape outlines are
   (c) Google LLC.
 
 lnkiai/m3e-canvas
@@ -30,7 +30,7 @@ lnkiai/m3e-canvas
 shadcn/ui
   Copyright (c) 2023 shadcn
   https://github.com/shadcn-ui/ui
-  The semantic color tokens (m3e.css), and the `@custom-variant`,
+  The semantic color tokens (expressiveness.css), and the `@custom-variant`,
   `no-scrollbar`, and `scroll-fade` CSS rules (variants.css).
 
 
@@ -41,13 +41,13 @@ Compose Material 3 (androidx/androidx)
   Copyright The Android Open Source Project
   https://github.com/androidx/androidx
   Design tokens (color, shape, type, elevation, motion) and button group
-  behavior. Reimplemented in TypeScript and CSS (baseline.ts, m3e.css,
-  m3e.generated.css, use-standard-group.ts).
+  behavior. Reimplemented in TypeScript and CSS (baseline.ts, expressiveness.css,
+  expressiveness.generated.css, use-standard-group.ts).
 
 Material Web (material-components/material-web)
   Copyright Google LLC
   https://github.com/material-components/material-web
-  The press ripple (ripple.tsx, m3e.css) and the linear progress animation.
+  The press ripple (ripple.tsx, expressiveness.css) and the linear progress animation.
   Modified from the original.
 
 material-components-android
