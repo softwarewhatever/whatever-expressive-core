@@ -1,0 +1,453 @@
+/* Generated from surface.ts by pnpm gen:surfaces. Do not edit. */
+
+[data-surface='auto'] {
+  --surface-role: surface-container;
+  --surface-polarity: tinted;
+  --surface-label: "base · tinted";
+  --surface-fill: var(--md-sys-color-surface-container);
+  --surface-content: var(--md-sys-color-on-surface);
+  --surface-content-variant: var(--md-sys-color-on-surface-variant);
+  --field-surface: var(--md-sys-color-surface-container);
+  --field-fill: var(--md-sys-color-surface-container-lowest);
+  --field-fill-expressive: var(--md-sys-color-surface-container-lowest);
+  --action-fill: var(--md-sys-color-primary);
+  --action-on-fill: var(--md-sys-color-on-primary);
+  --action-medium: var(--md-sys-color-on-surface-variant);
+  --action-low: var(--md-sys-color-primary);
+  --action-icon: var(--md-sys-color-on-surface-variant);
+  --action-outline: var(--md-sys-color-outline-variant);
+  --danger-fill: var(--md-sys-color-error);
+  --danger-on-fill: var(--md-sys-color-on-error);
+  --danger-label: var(--md-sys-color-error);
+}
+
+[data-surface='surface-container-lowest'] {
+  --surface-role: surface-container-lowest;
+  --surface-polarity: plain;
+  --surface-label: "lowest · plain";
+  --surface-fill: var(--md-sys-color-surface-container-lowest);
+  --surface-content: var(--md-sys-color-on-surface);
+  --surface-content-variant: var(--md-sys-color-on-surface-variant);
+  --field-surface: var(--md-sys-color-surface-container-lowest);
+  --field-fill: var(--md-sys-color-surface-container-highest);
+  --field-fill-expressive: var(--md-sys-color-surface-container);
+  --action-fill: var(--md-sys-color-primary);
+  --action-on-fill: var(--md-sys-color-on-primary);
+  --action-medium: var(--md-sys-color-on-surface-variant);
+  --action-low: var(--md-sys-color-primary);
+  --action-icon: var(--md-sys-color-on-surface-variant);
+  --action-outline: var(--md-sys-color-outline-variant);
+  --danger-fill: var(--md-sys-color-error);
+  --danger-on-fill: var(--md-sys-color-on-error);
+  --danger-label: var(--md-sys-color-error);
+}
+
+:root,
+[data-surface='surface'] {
+  --surface-role: surface;
+  --surface-polarity: plain;
+  --surface-label: "surface · plain";
+  --surface-fill: var(--md-sys-color-surface);
+  --surface-content: var(--md-sys-color-on-surface);
+  --surface-content-variant: var(--md-sys-color-on-surface-variant);
+  --field-surface: var(--md-sys-color-surface);
+  --field-fill: var(--md-sys-color-surface-container-highest);
+  --field-fill-expressive: var(--md-sys-color-surface-container);
+  --action-fill: var(--md-sys-color-primary);
+  --action-on-fill: var(--md-sys-color-on-primary);
+  --action-medium: var(--md-sys-color-on-surface-variant);
+  --action-low: var(--md-sys-color-primary);
+  --action-icon: var(--md-sys-color-on-surface-variant);
+  --action-outline: var(--md-sys-color-outline-variant);
+  --danger-fill: var(--md-sys-color-error);
+  --danger-on-fill: var(--md-sys-color-on-error);
+  --danger-label: var(--md-sys-color-error);
+}
+
+[data-surface='surface-container-low'] {
+  --surface-role: surface-container-low;
+  --surface-polarity: plain;
+  --surface-label: "low · plain";
+  --surface-fill: var(--md-sys-color-surface-container-low);
+  --surface-content: var(--md-sys-color-on-surface);
+  --surface-content-variant: var(--md-sys-color-on-surface-variant);
+  --field-surface: var(--md-sys-color-surface-container-low);
+  --field-fill: var(--md-sys-color-surface-container-highest);
+  --field-fill-expressive: var(--md-sys-color-surface-container-highest);
+  --action-fill: var(--md-sys-color-primary);
+  --action-on-fill: var(--md-sys-color-on-primary);
+  --action-medium: var(--md-sys-color-on-surface-variant);
+  --action-low: var(--md-sys-color-primary);
+  --action-icon: var(--md-sys-color-on-surface-variant);
+  --action-outline: var(--md-sys-color-outline-variant);
+  --danger-fill: var(--md-sys-color-error);
+  --danger-on-fill: var(--md-sys-color-on-error);
+  --danger-label: var(--md-sys-color-error);
+}
+
+[data-surface='surface-container'] {
+  --surface-role: surface-container;
+  --surface-polarity: tinted;
+  --surface-label: "base · tinted";
+  --surface-fill: var(--md-sys-color-surface-container);
+  --surface-content: var(--md-sys-color-on-surface);
+  --surface-content-variant: var(--md-sys-color-on-surface-variant);
+  --field-surface: var(--md-sys-color-surface-container);
+  --field-fill: var(--md-sys-color-surface-container-lowest);
+  --field-fill-expressive: var(--md-sys-color-surface-container-lowest);
+  --action-fill: var(--md-sys-color-primary);
+  --action-on-fill: var(--md-sys-color-on-primary);
+  --action-medium: var(--md-sys-color-on-surface-variant);
+  --action-low: var(--md-sys-color-primary);
+  --action-icon: var(--md-sys-color-on-surface-variant);
+  --action-outline: var(--md-sys-color-outline-variant);
+  --danger-fill: var(--md-sys-color-error);
+  --danger-on-fill: var(--md-sys-color-on-error);
+  --danger-label: var(--md-sys-color-error);
+}
+
+[data-surface='surface-container-high'] {
+  --surface-role: surface-container-high;
+  --surface-polarity: tinted;
+  --surface-label: "high · tinted";
+  --surface-fill: var(--md-sys-color-surface-container-high);
+  --surface-content: var(--md-sys-color-on-surface);
+  --surface-content-variant: var(--md-sys-color-on-surface-variant);
+  --field-surface: var(--md-sys-color-surface-container-high);
+  --field-fill: var(--md-sys-color-surface-container-lowest);
+  --field-fill-expressive: var(--md-sys-color-surface-container-lowest);
+  --action-fill: var(--md-sys-color-primary);
+  --action-on-fill: var(--md-sys-color-on-primary);
+  --action-medium: var(--md-sys-color-on-surface-variant);
+  --action-low: var(--md-sys-color-primary);
+  --action-icon: var(--md-sys-color-on-surface-variant);
+  --action-outline: var(--md-sys-color-outline-variant);
+  --danger-fill: var(--md-sys-color-error);
+  --danger-on-fill: var(--md-sys-color-on-error);
+  --danger-label: var(--md-sys-color-error);
+}
+
+[data-surface='surface-container-highest'] {
+  --surface-role: surface-container-highest;
+  --surface-polarity: tinted;
+  --surface-label: "highest · tinted";
+  --surface-fill: var(--md-sys-color-surface-container-highest);
+  --surface-content: var(--md-sys-color-on-surface);
+  --surface-content-variant: var(--md-sys-color-on-surface-variant);
+  --field-surface: var(--md-sys-color-surface-container-highest);
+  --field-fill: var(--md-sys-color-surface-container-lowest);
+  --field-fill-expressive: var(--md-sys-color-surface-container-lowest);
+  --action-fill: var(--md-sys-color-primary);
+  --action-on-fill: var(--md-sys-color-on-primary);
+  --action-medium: var(--md-sys-color-on-surface-variant);
+  --action-low: var(--md-sys-color-primary);
+  --action-icon: var(--md-sys-color-on-surface-variant);
+  --action-outline: var(--md-sys-color-outline-variant);
+  --danger-fill: var(--md-sys-color-error);
+  --danger-on-fill: var(--md-sys-color-on-error);
+  --danger-label: var(--md-sys-color-error);
+}
+
+[data-surface='primary'] {
+  --surface-role: primary;
+  --surface-polarity: accent;
+  --surface-label: "primary · accent";
+  --surface-fill: var(--md-sys-color-primary);
+  --surface-content: var(--md-sys-color-on-primary);
+  --surface-content-variant: var(--md-sys-color-on-primary);
+  --field-surface: var(--md-sys-color-primary);
+  --field-fill: var(--md-sys-color-surface);
+  --field-fill-expressive: var(--md-sys-color-surface);
+  --action-fill: var(--md-sys-color-on-primary);
+  --action-on-fill: var(--md-sys-color-primary);
+  --action-medium: var(--md-sys-color-on-primary);
+  --action-low: var(--md-sys-color-on-primary);
+  --action-icon: var(--md-sys-color-on-primary);
+  --action-outline: var(--md-sys-color-on-primary);
+  --danger-fill: var(--md-sys-color-on-primary);
+  --danger-on-fill: var(--md-sys-color-primary);
+  --danger-label: var(--md-sys-color-on-primary);
+}
+
+[data-surface='primary-container'] {
+  --surface-role: primary-container;
+  --surface-polarity: accent;
+  --surface-label: "primary-container · accent";
+  --surface-fill: var(--md-sys-color-primary-container);
+  --surface-content: var(--md-sys-color-on-primary-container);
+  --surface-content-variant: var(--md-sys-color-on-primary-container);
+  --field-surface: var(--md-sys-color-primary-container);
+  --field-fill: var(--md-sys-color-surface);
+  --field-fill-expressive: var(--md-sys-color-surface);
+  --action-fill: var(--md-sys-color-on-primary-container);
+  --action-on-fill: var(--md-sys-color-primary-container);
+  --action-medium: var(--md-sys-color-on-primary-container);
+  --action-low: var(--md-sys-color-on-primary-container);
+  --action-icon: var(--md-sys-color-on-primary-container);
+  --action-outline: var(--md-sys-color-on-primary-container);
+  --danger-fill: var(--md-sys-color-on-primary-container);
+  --danger-on-fill: var(--md-sys-color-primary-container);
+  --danger-label: var(--md-sys-color-on-primary-container);
+}
+
+[data-surface='secondary'] {
+  --surface-role: secondary;
+  --surface-polarity: accent;
+  --surface-label: "secondary · accent";
+  --surface-fill: var(--md-sys-color-secondary);
+  --surface-content: var(--md-sys-color-on-secondary);
+  --surface-content-variant: var(--md-sys-color-on-secondary);
+  --field-surface: var(--md-sys-color-secondary);
+  --field-fill: var(--md-sys-color-surface);
+  --field-fill-expressive: var(--md-sys-color-surface);
+  --action-fill: var(--md-sys-color-on-secondary);
+  --action-on-fill: var(--md-sys-color-secondary);
+  --action-medium: var(--md-sys-color-on-secondary);
+  --action-low: var(--md-sys-color-on-secondary);
+  --action-icon: var(--md-sys-color-on-secondary);
+  --action-outline: var(--md-sys-color-on-secondary);
+  --danger-fill: var(--md-sys-color-on-secondary);
+  --danger-on-fill: var(--md-sys-color-secondary);
+  --danger-label: var(--md-sys-color-on-secondary);
+}
+
+[data-surface='secondary-container'] {
+  --surface-role: secondary-container;
+  --surface-polarity: accent;
+  --surface-label: "secondary-container · accent";
+  --surface-fill: var(--md-sys-color-secondary-container);
+  --surface-content: var(--md-sys-color-on-secondary-container);
+  --surface-content-variant: var(--md-sys-color-on-secondary-container);
+  --field-surface: var(--md-sys-color-secondary-container);
+  --field-fill: var(--md-sys-color-surface);
+  --field-fill-expressive: var(--md-sys-color-surface);
+  --action-fill: var(--md-sys-color-on-secondary-container);
+  --action-on-fill: var(--md-sys-color-secondary-container);
+  --action-medium: var(--md-sys-color-on-secondary-container);
+  --action-low: var(--md-sys-color-on-secondary-container);
+  --action-icon: var(--md-sys-color-on-secondary-container);
+  --action-outline: var(--md-sys-color-on-secondary-container);
+  --danger-fill: var(--md-sys-color-on-secondary-container);
+  --danger-on-fill: var(--md-sys-color-secondary-container);
+  --danger-label: var(--md-sys-color-on-secondary-container);
+}
+
+[data-surface='tertiary'] {
+  --surface-role: tertiary;
+  --surface-polarity: accent;
+  --surface-label: "tertiary · accent";
+  --surface-fill: var(--md-sys-color-tertiary);
+  --surface-content: var(--md-sys-color-on-tertiary);
+  --surface-content-variant: var(--md-sys-color-on-tertiary);
+  --field-surface: var(--md-sys-color-tertiary);
+  --field-fill: var(--md-sys-color-surface);
+  --field-fill-expressive: var(--md-sys-color-surface);
+  --action-fill: var(--md-sys-color-on-tertiary);
+  --action-on-fill: var(--md-sys-color-tertiary);
+  --action-medium: var(--md-sys-color-on-tertiary);
+  --action-low: var(--md-sys-color-on-tertiary);
+  --action-icon: var(--md-sys-color-on-tertiary);
+  --action-outline: var(--md-sys-color-on-tertiary);
+  --danger-fill: var(--md-sys-color-on-tertiary);
+  --danger-on-fill: var(--md-sys-color-tertiary);
+  --danger-label: var(--md-sys-color-on-tertiary);
+}
+
+[data-surface='tertiary-container'] {
+  --surface-role: tertiary-container;
+  --surface-polarity: accent;
+  --surface-label: "tertiary-container · accent";
+  --surface-fill: var(--md-sys-color-tertiary-container);
+  --surface-content: var(--md-sys-color-on-tertiary-container);
+  --surface-content-variant: var(--md-sys-color-on-tertiary-container);
+  --field-surface: var(--md-sys-color-tertiary-container);
+  --field-fill: var(--md-sys-color-surface);
+  --field-fill-expressive: var(--md-sys-color-surface);
+  --action-fill: var(--md-sys-color-on-tertiary-container);
+  --action-on-fill: var(--md-sys-color-tertiary-container);
+  --action-medium: var(--md-sys-color-on-tertiary-container);
+  --action-low: var(--md-sys-color-on-tertiary-container);
+  --action-icon: var(--md-sys-color-on-tertiary-container);
+  --action-outline: var(--md-sys-color-on-tertiary-container);
+  --danger-fill: var(--md-sys-color-on-tertiary-container);
+  --danger-on-fill: var(--md-sys-color-tertiary-container);
+  --danger-label: var(--md-sys-color-on-tertiary-container);
+}
+
+[data-surface='error'] {
+  --surface-role: error;
+  --surface-polarity: accent;
+  --surface-label: "error · accent";
+  --surface-fill: var(--md-sys-color-error);
+  --surface-content: var(--md-sys-color-on-error);
+  --surface-content-variant: var(--md-sys-color-on-error);
+  --field-surface: var(--md-sys-color-error);
+  --field-fill: var(--md-sys-color-surface);
+  --field-fill-expressive: var(--md-sys-color-surface);
+  --action-fill: var(--md-sys-color-on-error);
+  --action-on-fill: var(--md-sys-color-error);
+  --action-medium: var(--md-sys-color-on-error);
+  --action-low: var(--md-sys-color-on-error);
+  --action-icon: var(--md-sys-color-on-error);
+  --action-outline: var(--md-sys-color-on-error);
+  --danger-fill: var(--md-sys-color-on-error);
+  --danger-on-fill: var(--md-sys-color-error);
+  --danger-label: var(--md-sys-color-on-error);
+}
+
+[data-surface='error-container'] {
+  --surface-role: error-container;
+  --surface-polarity: accent;
+  --surface-label: "error-container · accent";
+  --surface-fill: var(--md-sys-color-error-container);
+  --surface-content: var(--md-sys-color-on-error-container);
+  --surface-content-variant: var(--md-sys-color-on-error-container);
+  --field-surface: var(--md-sys-color-error-container);
+  --field-fill: var(--md-sys-color-surface);
+  --field-fill-expressive: var(--md-sys-color-surface);
+  --action-fill: var(--md-sys-color-on-error-container);
+  --action-on-fill: var(--md-sys-color-error-container);
+  --action-medium: var(--md-sys-color-on-error-container);
+  --action-low: var(--md-sys-color-on-error-container);
+  --action-icon: var(--md-sys-color-on-error-container);
+  --action-outline: var(--md-sys-color-on-error-container);
+  --danger-fill: var(--md-sys-color-on-error-container);
+  --danger-on-fill: var(--md-sys-color-error-container);
+  --danger-label: var(--md-sys-color-on-error-container);
+}
+
+[data-surface='inverse-surface'] {
+  --surface-role: inverse-surface;
+  --surface-polarity: accent;
+  --surface-label: "inverse-surface · accent";
+  --surface-fill: var(--md-sys-color-inverse-surface);
+  --surface-content: var(--md-sys-color-inverse-on-surface);
+  --surface-content-variant: var(--md-sys-color-inverse-on-surface);
+  --field-surface: var(--md-sys-color-inverse-surface);
+  --field-fill: var(--md-sys-color-surface);
+  --field-fill-expressive: var(--md-sys-color-surface);
+  --action-fill: var(--md-sys-color-inverse-on-surface);
+  --action-on-fill: var(--md-sys-color-inverse-surface);
+  --action-medium: var(--md-sys-color-inverse-primary);
+  --action-low: var(--md-sys-color-inverse-primary);
+  --action-icon: var(--md-sys-color-inverse-primary);
+  --action-outline: var(--md-sys-color-inverse-primary);
+  --danger-fill: var(--md-sys-color-inverse-on-surface);
+  --danger-on-fill: var(--md-sys-color-inverse-surface);
+  --danger-label: var(--md-sys-color-inverse-primary);
+}
+
+@container style(--surface-polarity: tinted) {
+[data-surface='auto'] {
+  --surface-role: surface-container-lowest;
+  --surface-polarity: plain;
+  --surface-label: "lowest · plain";
+  --surface-fill: var(--md-sys-color-surface-container-lowest);
+  --surface-content: var(--md-sys-color-on-surface);
+  --surface-content-variant: var(--md-sys-color-on-surface-variant);
+  --field-surface: var(--md-sys-color-surface-container-lowest);
+  --field-fill: var(--md-sys-color-surface-container-highest);
+  --field-fill-expressive: var(--md-sys-color-surface-container);
+  --action-fill: var(--md-sys-color-primary);
+  --action-on-fill: var(--md-sys-color-on-primary);
+  --action-medium: var(--md-sys-color-on-surface-variant);
+  --action-low: var(--md-sys-color-primary);
+  --action-icon: var(--md-sys-color-on-surface-variant);
+  --action-outline: var(--md-sys-color-outline-variant);
+  --danger-fill: var(--md-sys-color-error);
+  --danger-on-fill: var(--md-sys-color-on-error);
+  --danger-label: var(--md-sys-color-error);
+}
+}
+
+@container style(--surface-polarity: accent) {
+[data-surface='auto'] {
+  --surface-role: surface;
+  --surface-polarity: plain;
+  --surface-label: "surface · plain";
+  --surface-fill: var(--md-sys-color-surface);
+  --surface-content: var(--md-sys-color-on-surface);
+  --surface-content-variant: var(--md-sys-color-on-surface-variant);
+  --field-surface: var(--md-sys-color-surface);
+  --field-fill: var(--md-sys-color-surface-container-highest);
+  --field-fill-expressive: var(--md-sys-color-surface-container);
+  --action-fill: var(--md-sys-color-primary);
+  --action-on-fill: var(--md-sys-color-on-primary);
+  --action-medium: var(--md-sys-color-on-surface-variant);
+  --action-low: var(--md-sys-color-primary);
+  --action-icon: var(--md-sys-color-on-surface-variant);
+  --action-outline: var(--md-sys-color-outline-variant);
+  --danger-fill: var(--md-sys-color-error);
+  --danger-on-fill: var(--md-sys-color-on-error);
+  --danger-label: var(--md-sys-color-error);
+}
+}
+
+@container style(--surface-role: surface-container-lowest) {
+[data-surface='auto'] {
+  --surface-role: surface-container;
+  --surface-polarity: tinted;
+  --surface-label: "base · tinted";
+  --surface-fill: var(--md-sys-color-surface-container);
+  --surface-content: var(--md-sys-color-on-surface);
+  --surface-content-variant: var(--md-sys-color-on-surface-variant);
+  --field-surface: var(--md-sys-color-surface-container);
+  --field-fill: var(--md-sys-color-surface-container-lowest);
+  --field-fill-expressive: var(--md-sys-color-surface-container-lowest);
+  --action-fill: var(--md-sys-color-primary);
+  --action-on-fill: var(--md-sys-color-on-primary);
+  --action-medium: var(--md-sys-color-on-surface-variant);
+  --action-low: var(--md-sys-color-primary);
+  --action-icon: var(--md-sys-color-on-surface-variant);
+  --action-outline: var(--md-sys-color-outline-variant);
+  --danger-fill: var(--md-sys-color-error);
+  --danger-on-fill: var(--md-sys-color-on-error);
+  --danger-label: var(--md-sys-color-error);
+}
+}
+
+@container style(--surface-role: surface) {
+[data-surface='auto'] {
+  --surface-role: surface-container-high;
+  --surface-polarity: tinted;
+  --surface-label: "high · tinted";
+  --surface-fill: var(--md-sys-color-surface-container-high);
+  --surface-content: var(--md-sys-color-on-surface);
+  --surface-content-variant: var(--md-sys-color-on-surface-variant);
+  --field-surface: var(--md-sys-color-surface-container-high);
+  --field-fill: var(--md-sys-color-surface-container-lowest);
+  --field-fill-expressive: var(--md-sys-color-surface-container-lowest);
+  --action-fill: var(--md-sys-color-primary);
+  --action-on-fill: var(--md-sys-color-on-primary);
+  --action-medium: var(--md-sys-color-on-surface-variant);
+  --action-low: var(--md-sys-color-primary);
+  --action-icon: var(--md-sys-color-on-surface-variant);
+  --action-outline: var(--md-sys-color-outline-variant);
+  --danger-fill: var(--md-sys-color-error);
+  --danger-on-fill: var(--md-sys-color-on-error);
+  --danger-label: var(--md-sys-color-error);
+}
+}
+
+@container style(--surface-role: surface-container-low) {
+[data-surface='auto'] {
+  --surface-role: surface-container-highest;
+  --surface-polarity: tinted;
+  --surface-label: "highest · tinted";
+  --surface-fill: var(--md-sys-color-surface-container-highest);
+  --surface-content: var(--md-sys-color-on-surface);
+  --surface-content-variant: var(--md-sys-color-on-surface-variant);
+  --field-surface: var(--md-sys-color-surface-container-highest);
+  --field-fill: var(--md-sys-color-surface-container-lowest);
+  --field-fill-expressive: var(--md-sys-color-surface-container-lowest);
+  --action-fill: var(--md-sys-color-primary);
+  --action-on-fill: var(--md-sys-color-on-primary);
+  --action-medium: var(--md-sys-color-on-surface-variant);
+  --action-low: var(--md-sys-color-primary);
+  --action-icon: var(--md-sys-color-on-surface-variant);
+  --action-outline: var(--md-sys-color-outline-variant);
+  --danger-fill: var(--md-sys-color-error);
+  --danger-on-fill: var(--md-sys-color-on-error);
+  --danger-label: var(--md-sys-color-error);
+}
+}

@@ -1,0 +1,25 @@
+@source ".";
+@import "tw-animate-css";
+@import "@fontsource-variable/google-sans-flex";
+@import "@fontsource-variable/jetbrains-mono";
+@import "./variants.css";
+@import "./m3e.css";
+@import "./surface.generated.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    color-scheme: light;
+    @apply font-sans;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-surface text-body-large text-on-surface;
+  }
+}

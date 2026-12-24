@@ -1,0 +1,39 @@
+import { addCollection, type IconifyJSON } from "@iconify/react/offline"
+
+import coreIcons from "./icon-data"
+
+/*
+ * Icons are bundled, not fetched: the glyphs the core and M3E components use
+ * are written to icon-data.ts by `pnpm gen:icons` and registered here.
+ * Consumer apps pass their own icon bundle via `<M3eProvider icons={appIcons}>`
+ * or `registerIcons(appIcons)`.
+ */
+// replaced by the bundler (Vite, Next…), so this is dev-only code
+declare const process: { env: { NODE_ENV?: string } }
+
+const known = new Set<string>()
+const registered = new WeakSet<IconifyJSON>()
+
+/** register more icons, e.g. from an Iconify JSON file (idempotent) */
+export function registerIcons(data: IconifyJSON) {
+  if (registered.has(data)) return
+  registered.add(data)
+  addCollection(data)
+  const prefix = data.prefix ?? ""
+  for (const name of [
+    ...Object.keys(data.icons ?? {}),
+    ...Object.keys(data.aliases ?? {}),
+  ])
+    known.add(`${prefix}:${name}`)
+}
+registerIcons(coreIcons)
+
+const warned = new Set<string>()
+
+/** in development, say once when an icon was never bundled */
+export function warnIfMissing(icon: string) {
+  if (process.env.NODE_ENV === "production") return
+  if (known.has(icon) || warned.has(icon)) return
+  warned.add(icon)
+  console.warn(`[m3e] Icon "${icon}" is not bundled. Run: pnpm gen:icons`)
+}
