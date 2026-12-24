@@ -1,4 +1,4 @@
-// Material 3 Expressive ESLint rules & preset exported from whatever-expressive/eslint.
+// Material 3 Expressive ESLint rules & preset exported from whatever-expressive-core/eslint.
 
 const inClasses = (pattern, message) =>
   ['Literal[value=PATTERN]', 'TemplateElement[value.raw=PATTERN]'].map(
@@ -60,7 +60,7 @@ const restrictedImports = (extra = []) => [
     paths: [
       {
         name: 'lucide-react',
-        message: 'Use <Icon> from whatever-expressive.',
+        message: 'Use <Icon> from whatever-expressive-core.',
       },
     ],
     patterns: [...extra],

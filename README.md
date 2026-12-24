@@ -1,4 +1,4 @@
-# `whatever-expressive`
+# `whatever-expressive-core`
 
 Deterministic Material 3 Expressive core for React 19 and Tailwind CSS v4: dynamic color engine, neutral `surfaceTint` control, adaptive nested surfaces, design tokens (including Google Sans Flex & JetBrains Mono), theme provider, and ESLint rules.
 
@@ -8,13 +8,13 @@ Import the stylesheet once:
 
 ```css
 @import "tailwindcss";
-@import "whatever-expressive/styles.css";
+@import "whatever-expressive-core/styles.css";
 ```
 
 Wrap your app with `<M3eProvider>`:
 
 ```tsx
-import { M3eProvider, Surface, useM3Theme, useColorMode } from 'whatever-expressive'
+import { M3eProvider, Surface, useM3Theme, useColorMode } from 'whatever-expressive-core'
 
 export function Root({ children }: { children: React.ReactNode }) {
   return (
