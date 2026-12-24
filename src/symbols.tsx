@@ -1,24 +1,28 @@
+"use client"
+
+import * as React from "react"
 import { Icon, type IconProps } from "@iconify/react/offline"
 
-import { warnIfMissing } from "./icon-registry"
+import { warnIfMissing } from "./icon-registry.js"
 
 /*
  * The Material Symbols Rounded glyphs the components use internally, from the
  * bundled icon data (see icon-registry.ts). They render as <svg>, so container
  * rules such as [&_svg]:size-5 size them.
  */
-type SymbolProps = Omit<IconProps, "icon">
+type SymbolProps = Omit<IconProps, "icon" | "ref">
 
 function symbol(icon: string) {
   warnIfMissing(`material-symbols:${icon}`)
-  const Component = (props: SymbolProps) => (
+  const Component = React.forwardRef<SVGSVGElement, SymbolProps>((props, ref) => (
     <Icon
+      ref={ref}
       icon={`material-symbols:${icon}`}
       aria-hidden
       data-icon={icon}
       {...props}
     />
-  )
+  ))
   Component.displayName = icon
   return Component
 }

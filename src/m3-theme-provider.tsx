@@ -1,47 +1,18 @@
+"use client"
+
 /* eslint-disable react-refresh/only-export-components */
 import * as React from "react"
 
 import {
-  BASELINE_SEED,
   CONTRAST_LEVELS,
   SCHEME_VARIANTS,
   SPEC_VERSIONS,
   SURFACE_TINT,
   themeCss,
   type ContrastLevel,
-  type SchemeSource,
-  type SchemeVariant,
-  type SpecVersion,
-} from "./color"
-
-export type MotionScheme = "expressive" | "standard"
-/** `system` is high when the OS asks for more contrast, standard otherwise */
-export type ContrastSetting = ContrastLevel | "system"
-
-export const SHAPE_SCALE = { min: 0, max: 2 } as const
-
-export type M3Theme = {
-  source: SchemeSource
-  variant: SchemeVariant
-  contrast: ContrastSetting
-  /** color spec for dynamic schemes (Compose uses 2021) */
-  spec: SpecVersion
-  motion: MotionScheme
-  /** multiplies every corner radius: 0.35 ≈ square, 1 = M3, 1.6 ≈ round */
-  shapeScale: number
-  /** scales neutral & neutral-variant chroma: 0 = pure neutral, 1 = M3 default */
-  surfaceTint: number
-}
-
-export const DEFAULT_M3_THEME: M3Theme = {
-  source: { primary: BASELINE_SEED },
-  variant: "baseline",
-  contrast: "system",
-  spec: "2021",
-  motion: "expressive",
-  shapeScale: 1,
-  surfaceTint: 1,
-}
+} from "./color.js"
+import { DEFAULT_M3_THEME, SHAPE_SCALE, type M3Theme } from "./theme.js"
+import { useBrowserLayoutEffect, useHydrated } from "./use-hydrated.js"
 
 type M3ThemeContextValue = {
   theme: M3Theme
@@ -124,7 +95,8 @@ export type M3ThemeProviderProps = {
  * Light/dark itself is switched by the `.dark` class (see ColorModeProvider).
  *
  * The style tag is written before the browser paints, so a saved theme does
- * not flash the baseline colors first.
+ * not flash the baseline colors first. Server HTML carries the default theme
+ * inline; the saved one takes over once React has hydrated.
  */
 export function M3ThemeProvider({
   children,
@@ -139,9 +111,11 @@ export function M3ThemeProvider({
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [defaultsKey]
   )
-  const [theme, setThemeState] = React.useState<M3Theme>(() =>
+  const hydrated = useHydrated()
+  const [currentTheme, setThemeState] = React.useState<M3Theme>(() =>
     load(storageKey, defaults, persist)
   )
+  const theme = hydrated ? currentTheme : defaults
 
   const prevDefaultsKey = React.useRef(defaultsKey)
   React.useEffect(() => {
@@ -159,7 +133,8 @@ export function M3ThemeProvider({
 
   const moreContrast = React.useSyncExternalStore(
     subscribeContrast,
-    prefersMoreContrast
+    prefersMoreContrast,
+    () => false
   )
   const contrast: ContrastLevel =
     theme.contrast === "system"
@@ -180,7 +155,7 @@ export function M3ThemeProvider({
     [theme.source, theme.variant, contrast, theme.spec, theme.surfaceTint]
   )
 
-  React.useLayoutEffect(() => {
+  useBrowserLayoutEffect(() => {
     let style = document.getElementById(STYLE_ID)
     if (!style) {
       style = document.createElement("style")
@@ -190,7 +165,7 @@ export function M3ThemeProvider({
     style.textContent = css
   }, [css])
 
-  React.useLayoutEffect(() => {
+  useBrowserLayoutEffect(() => {
     const root = document.documentElement
     root.dataset.motion = theme.motion
     root.style.setProperty("--md-sys-shape-scale", String(theme.shapeScale))
@@ -251,7 +226,12 @@ export function M3ThemeProvider({
   )
 
   return (
-    <M3ThemeContext.Provider value={value}>{children}</M3ThemeContext.Provider>
+    <M3ThemeContext.Provider value={value}>
+      {!hydrated && (
+        <style>{`${css}\n:root { --md-sys-shape-scale: ${theme.shapeScale}; }`}</style>
+      )}
+      {children}
+    </M3ThemeContext.Provider>
   )
 }
 

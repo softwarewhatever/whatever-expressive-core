@@ -32,6 +32,31 @@ export function Root({ children }: { children: React.ReactNode }) {
 
 When `primary` (or `source`) is provided without `variant`, `M3eProvider` automatically picks `tonalSpot` instead of `baseline`.
 
+`mode` applies until the user picks one with `useColorMode().setMode`, which is remembered in `localStorage`.
+
+### Next.js and other server-rendered apps
+
+`<M3eProvider>` can go straight into a server component such as the root layout. Add `<ColorModeScript>` so dark mode does not flash light before React loads (give it the same `mode` as the provider):
+
+```tsx
+import { ColorModeScript, M3eProvider } from 'whatever-expressive-core'
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <ColorModeScript />
+      </head>
+      <body>
+        <M3eProvider primary="#0B57D0">{children}</M3eProvider>
+      </body>
+    </html>
+  )
+}
+```
+
+`Surface`, `cn`, and the color functions also run in server components. Hooks need `"use client"`, as usual.
+
 ## Controlling `surfaceTint`
 
 `surfaceTint` scales the chroma of `neutralPalette` and `neutralVariantPalette` (range `0` to `2`, default `1`):
