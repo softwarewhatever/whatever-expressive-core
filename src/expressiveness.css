@@ -1,14 +1,14 @@
 /*
  * Material 3 Expressive design tokens for Tailwind CSS v4 + shadcn/ui.
  *
- *   color       --md-sys-color-*   (runtime-generated, see src/lib/m3e/color.ts)
+ *   color       --md-sys-color-*   (runtime-generated, see color.ts)
  *   shape       rounded-xs … rounded-4xl follow the M3 corner scale
  *   type        text-display-large … text-label-small (+ -emphasized)
  *   elevation   shadow-elevation-0 … shadow-elevation-5
  *   motion      motion-spatial-fast … motion-effects-slow (springs as linear())
  *   state       state-layer, focus-ring
  */
-@import "./m3e.generated.css";
+@import "./expressiveness.generated.css";
 
 /* ---------- shape ---------- */
 
@@ -667,7 +667,7 @@
 
 /* Material Web md-ripple (ripple/internal/_ripple.scss): a soft-edged
    radial gradient, fading in over 105ms and out over 375ms. The grow
-   animation is driven from src/components/m3e/ripple.tsx. */
+   animation is driven from ripple.tsx. */
 @layer components {
   .m3-ripple-host {
     position: absolute;

@@ -1,6 +1,6 @@
 // Single public entry point for whatever-expressive-core
 
-export { M3eProvider, type M3eProviderProps } from "./m3e-provider.js"
+export { ExpressivenessProvider, type ExpressivenessProviderProps } from "./expressiveness-provider.js"
 export {
   M3ThemeProvider,
   useM3Theme,

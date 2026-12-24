@@ -2,7 +2,7 @@
  * `cn` taught the M3 Expressive utilities, so it doesn't mistake
  * `text-label-large` (a font size) for a text color and drop `text-on-primary`.
  *
- * M3E components import it from here. Bare `import { cn } from "cn"` (what
+ * Expressiveness components import it from here. Bare `import { cn } from "cn"` (what
  * `shadcn add` writes) is aliased to this module in vite.config.ts and
  * tsconfig, so components added later pick it up too.
  */

@@ -11,7 +11,7 @@ import { registerIcons } from "./icon-registry.js"
 import { M3ThemeProvider } from "./m3-theme-provider.js"
 import type { ContrastSetting, M3Theme, MotionScheme } from "./theme.js"
 
-export type M3eProviderProps = {
+export type ExpressivenessProviderProps = {
   children: React.ReactNode
   /** Brand seed color (`#RRGGBB`). Automatically selects `tonalSpot` when `variant` is omitted. */
   primary?: string
@@ -52,12 +52,12 @@ export type M3eProviderProps = {
  * Single entry point for Material 3 Expressive:
  *
  * ```tsx
- * <M3eProvider primary="#0B57D0">
+ * <ExpressivenessProvider primary="#0B57D0">
  *   <App />
- * </M3eProvider>
+ * </ExpressivenessProvider>
  * ```
  */
-function M3eProvider({
+function ExpressivenessProvider({
   children,
   primary,
   source,
@@ -73,7 +73,7 @@ function M3eProvider({
   toggleKey = false,
   icons,
   tooltipDelay = 500,
-}: M3eProviderProps) {
+}: ExpressivenessProviderProps) {
   React.useMemo(() => {
     if (!icons) return
     const list = Array.isArray(icons) ? icons : [icons]
@@ -123,4 +123,4 @@ function M3eProvider({
   )
 }
 
-export { M3eProvider }
+export { ExpressivenessProvider }

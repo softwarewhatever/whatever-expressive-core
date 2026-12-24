@@ -11,35 +11,35 @@ Import the stylesheet once:
 @import "whatever-expressive-core/styles.css";
 ```
 
-Wrap your app with `<M3eProvider>`:
+Wrap your app with `<ExpressivenessProvider>`:
 
 ```tsx
-import { M3eProvider, Surface, useM3Theme, useColorMode } from 'whatever-expressive-core'
+import { ExpressivenessProvider, Surface, useM3Theme, useColorMode } from 'whatever-expressive-core'
 
 export function Root({ children }: { children: React.ReactNode }) {
   return (
-    <M3eProvider
+    <ExpressivenessProvider
       primary="#0B57D0"
       mode="system"
       motion="expressive"
       surfaceTint={1}
     >
       {children}
-    </M3eProvider>
+    </ExpressivenessProvider>
   )
 }
 ```
 
-When `primary` (or `source`) is provided without `variant`, `M3eProvider` automatically picks `tonalSpot` instead of `baseline`.
+When `primary` (or `source`) is provided without `variant`, `ExpressivenessProvider` automatically picks `tonalSpot` instead of `baseline`.
 
 `mode` applies until the user picks one with `useColorMode().setMode`, which is remembered in `localStorage`.
 
 ### Next.js and other server-rendered apps
 
-`<M3eProvider>` can go straight into a server component such as the root layout. Add `<ColorModeScript>` so dark mode does not flash light before React loads (give it the same `mode` as the provider):
+`<ExpressivenessProvider>` can go straight into a server component such as the root layout. Add `<ColorModeScript>` so dark mode does not flash light before React loads (give it the same `mode` as the provider):
 
 ```tsx
-import { ColorModeScript, M3eProvider } from 'whatever-expressive-core'
+import { ColorModeScript, ExpressivenessProvider } from 'whatever-expressive-core'
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -48,7 +48,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ColorModeScript />
       </head>
       <body>
-        <M3eProvider primary="#0B57D0">{children}</M3eProvider>
+        <ExpressivenessProvider primary="#0B57D0">{children}</ExpressivenessProvider>
       </body>
     </html>
   )
@@ -66,7 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 - `1`: official Material 3 neutral tint.
 - `1.5–2`: stronger tinted surfaces.
 
-You can set it on `<M3eProvider surfaceTint={0.3} />`, on `<M3ThemeScope surfaceTint={0} />`, or at runtime via `useM3Theme().updateTheme({ surfaceTint: 0.3 })`.
+You can set it on `<ExpressivenessProvider surfaceTint={0.3} />`, on `<M3ThemeScope surfaceTint={0} />`, or at runtime via `useM3Theme().updateTheme({ surfaceTint: 0.3 })`.
 
 ## Scripts
 
