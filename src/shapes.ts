@@ -1,7 +1,9 @@
 /*
  * Ported from lnkiai/m3e-canvas lib/shapes.ts (MIT, see NOTICE), which ports
  * material-components-android LoadingIndicator{Animator,Drawing}Delegate
- * (Apache-2.0) and uses Material Design shape assets (Google LLC).
+ * (Apache-2.0, Copyright 2024 The Android Open Source Project) after the
+ * TypeScript adaptation in Aler1x/m3-loading-indicator (Apache-2.0, Copyright
+ * 2026 Alerix), and uses Material Design shape assets (Google LLC).
  */
 /**
  * Material 3 Expressive loading-indicator shapes.

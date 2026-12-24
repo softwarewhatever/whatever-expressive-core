@@ -20,6 +20,7 @@
     "dist",
     "LICENSE",
     "NOTICE",
+    "licenses",
     "README.md"
   ],
   "type": "module",
