@@ -118,6 +118,18 @@ const data: IconifyJSON = {
     "keyboard-arrow-down-outline-rounded": {
       "parent": "keyboard-arrow-down-rounded"
     },
+    "more-horiz-outline-rounded": {
+      "parent": "more-horiz"
+    },
+    "more-horiz-rounded": {
+      "parent": "more-horiz"
+    },
+    "progress-activity-outline-rounded": {
+      "parent": "progress-activity"
+    },
+    "progress-activity-rounded": {
+      "parent": "progress-activity"
+    },
     "search-outline-rounded": {
       "parent": "search-rounded"
     },
