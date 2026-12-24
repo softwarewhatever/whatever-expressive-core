@@ -23,9 +23,9 @@ import {
   argbFromHex,
   hexFromArgb,
   type DynamicColor,
-} from "@material/material-color-utilities"
+} from "./material-color.js"
 
-import { BASELINE } from "./baseline"
+import { BASELINE } from "./baseline.js"
 
 export const SCHEME_VARIANTS = [
   "baseline",

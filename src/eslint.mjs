@@ -47,7 +47,8 @@ export const m3eTokens = [
 
 const rawM3Only = [
   {
-    regex: '^(?:@/components/m3e/|\\./components/m3e/)(button|card|search)$',
+    // Any alias or relative path to where the components are installed
+    regex: '(?:^|/)components/(?:expressiveness|m3e)/(?:button|card|search)(?:\\.[jt]sx?)?$',
     importNames: ['M3Button', 'M3Card', 'M3SearchBar'],
     message:
       'Use Button, Card, or SearchBar instead, which adapt automatically to any surface.',
@@ -73,7 +74,7 @@ const restrictedImports = (extra = []) => [
  */
 export function createM3eEslintConfig({
   appFiles = ['src/**/*.{ts,tsx}'],
-  componentFiles = ['src/components/m3e/**/*.{ts,tsx}', 'packages/core/src/**/*.{ts,tsx}'],
+  componentFiles = ['**/components/{expressiveness,m3e}/**/*.{ts,tsx}'],
   showcaseFiles = ['src/showcase/**/*.{ts,tsx}'],
   ignores = [],
 } = {}) {

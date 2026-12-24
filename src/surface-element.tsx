@@ -1,7 +1,7 @@
-import type * as React from 'react'
+import * as React from 'react'
 
-import { cn } from './cn'
-import type { SurfaceRole } from './surface'
+import { cn } from './cn.js'
+import type { SurfaceRole } from './surface.js'
 
 /** Paints an element that has `data-surface`, for when `Surface` cannot be used */
 export const surfaceClass = 'bg-(--surface-fill) text-(color:--surface-content)'
@@ -11,17 +11,17 @@ export const surfaceClass = 'bg-(--surface-fill) text-(color:--surface-content)'
  * it is placed on; set it for a fixed region (navigation is `surface-container`)
  * or an accent. Text color follows, and children adapt to it.
  */
-export function Surface({
-  color,
-  className,
-  ...props
-}: React.ComponentProps<'div'> & { color?: SurfaceRole }) {
+export const Surface = React.forwardRef<
+  HTMLDivElement,
+  React.ComponentPropsWithoutRef<'div'> & { color?: SurfaceRole }
+>(function Surface({ color, className, ...props }, ref) {
   return (
     <div
+      ref={ref}
       data-slot="surface"
       data-surface={color ?? 'auto'}
       className={cn(surfaceClass, 'text-body-medium', className)}
       {...props}
     />
   )
-}
+})

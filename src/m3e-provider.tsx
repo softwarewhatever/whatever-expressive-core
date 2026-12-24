@@ -1,16 +1,15 @@
+"use client"
+
 import * as React from "react"
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip"
 import type { IconifyJSON } from "@iconify/react/offline"
 
-import { ColorModeProvider, type ColorMode } from "./color-mode-provider"
-import type { SchemeSource, SchemeVariant, SpecVersion } from "./color"
-import { registerIcons } from "./icon-registry"
-import {
-  M3ThemeProvider,
-  type ContrastSetting,
-  type M3Theme,
-  type MotionScheme,
-} from "./m3-theme-provider"
+import type { ColorMode } from "./color-mode.js"
+import { ColorModeProvider } from "./color-mode-provider.js"
+import type { SchemeSource, SchemeVariant, SpecVersion } from "./color.js"
+import { registerIcons } from "./icon-registry.js"
+import { M3ThemeProvider } from "./m3-theme-provider.js"
+import type { ContrastSetting, M3Theme, MotionScheme } from "./theme.js"
 
 export type M3eProviderProps = {
   children: React.ReactNode
@@ -30,7 +29,7 @@ export type M3eProviderProps = {
   shapeScale?: number
   /** Scales neutral & neutral-variant chroma (0 = pure neutral, 1 = M3 default, max 2). */
   surfaceTint?: number
-  /** Color mode (`light`, `dark`, or `system`). */
+  /** Color mode (`light`, `dark`, or `system`) until the user chooses one with `setMode`. */
   mode?: ColorMode
   /**
    * Persist user theme overrides in `localStorage`.

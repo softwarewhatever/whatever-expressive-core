@@ -1,11 +1,14 @@
+"use client"
+
+import * as React from "react"
 import {
   Icon as Iconify,
   type IconProps as IconifyIconProps,
 } from "@iconify/react/offline"
 
-import { cn } from "./cn"
+import { cn } from "./cn.js"
 
-import { registerIcons, warnIfMissing } from "./icon-registry"
+import { registerIcons, warnIfMissing } from "./icon-registry.js"
 
 /**
  * Material Symbols Rounded (`material-symbols:*`), from the bundled icon data.
@@ -19,7 +22,7 @@ export function symbolName(name: string, filled: boolean) {
   return icon
 }
 
-type IconProps = Omit<IconifyIconProps, "icon" | "children" | "fill"> & {
+type IconProps = Omit<IconifyIconProps, "icon" | "children" | "fill" | "ref"> & {
   /** Material Symbols name, e.g. "home", "arrow_back" */
   name: string
   /**
@@ -32,19 +35,17 @@ type IconProps = Omit<IconifyIconProps, "icon" | "children" | "fill"> & {
   size?: number
 }
 
-function Icon({
-  name,
-  fill = false,
-  size = 24,
-  className,
-  ...props
-}: IconProps) {
+const Icon = React.forwardRef<SVGSVGElement, IconProps>(function Icon(
+  { name, fill = false, size = 24, className, ...props },
+  ref
+) {
   const common = {
     "aria-hidden": true,
     "data-slot": "icon",
     width: size,
     height: size,
     ...props,
+    ref,
   }
   if (fill === "auto") {
     return (
@@ -76,6 +77,6 @@ function Icon({
       className={cn("inline-block shrink-0 align-middle", className)}
     />
   )
-}
+})
 
 export { Icon, registerIcons }

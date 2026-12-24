@@ -1,16 +1,21 @@
+"use client"
+
 /* eslint-disable react-refresh/only-export-components */
 import * as React from "react"
 
-/** What the user chose. `system` follows the OS. */
-export type ColorMode = "light" | "dark" | "system"
-/** What is on screen: `system` resolved to light or dark. */
-export type ResolvedColorMode = "light" | "dark"
+import {
+  DARK_QUERY,
+  MODE_STORAGE_KEY,
+  type ColorMode,
+  type ResolvedColorMode,
+} from "./color-mode.js"
+import { useHydrated } from "./use-hydrated.js"
 
 export type ColorModeProviderProps = {
   children: React.ReactNode
   /** the mode before the user chooses one (default `system`) */
   defaultMode?: ColorMode
-  /** localStorage key of the chosen mode. index.html reads it before paint */
+  /** localStorage key of the chosen mode */
   storageKey?: string
   /** no transitions while the colors swap, so nothing animates through gray */
   disableTransitionOnChange?: boolean
@@ -28,7 +33,6 @@ type ColorModeContextValue = {
   toggleMode: () => void
 }
 
-const DARK_QUERY = "(prefers-color-scheme: dark)"
 const MODES: readonly ColorMode[] = ["light", "dark", "system"]
 
 const ColorModeContext = React.createContext<ColorModeContextValue | undefined>(
@@ -38,21 +42,23 @@ const ColorModeContext = React.createContext<ColorModeContextValue | undefined>(
 const isColorMode = (value: string | null): value is ColorMode =>
   MODES.some((m) => m === value)
 
-const systemMode = (): ResolvedColorMode =>
-  window.matchMedia(DARK_QUERY).matches ? "dark" : "light"
-
-const resolve = (mode: ColorMode): ResolvedColorMode =>
-  mode === "system" ? systemMode() : mode
+const subscribeSystem = (onChange: () => void) => {
+  const query = window.matchMedia(DARK_QUERY)
+  query.addEventListener("change", onChange)
+  return () => query.removeEventListener("change", onChange)
+}
+const systemIsDark = () => window.matchMedia(DARK_QUERY).matches
 
 const opposite = (mode: ResolvedColorMode): ResolvedColorMode =>
   mode === "dark" ? "light" : "dark"
 
-function readMode(key: string, fallback: ColorMode): ColorMode {
+/** the mode the user chose, null before they choose one */
+function readMode(key: string): ColorMode | null {
   try {
     const stored = localStorage.getItem(key)
-    return isColorMode(stored) ? stored : fallback
+    return isColorMode(stored) ? stored : null
   } catch {
-    return fallback
+    return null
   }
 }
 
@@ -97,48 +103,45 @@ function isTextEntry(target: EventTarget | null) {
 export function ColorModeProvider({
   children,
   defaultMode = "system",
-  storageKey = "color-mode",
+  storageKey = MODE_STORAGE_KEY,
   disableTransitionOnChange = true,
   toggleKey = "d",
 }: ColorModeProviderProps) {
-  const [mode, setModeState] = React.useState<ColorMode>(() =>
-    readMode(storageKey, defaultMode)
+  const hydrated = useHydrated()
+  const [chosenMode, setChosenMode] = React.useState(() => readMode(storageKey))
+  const mode = (hydrated ? chosenMode : null) ?? defaultMode
+  const systemDark = React.useSyncExternalStore(
+    subscribeSystem,
+    systemIsDark,
+    () => false
   )
-  const [resolvedMode, setResolvedMode] = React.useState<ResolvedColorMode>(
-    () => resolve(mode)
-  )
+  const systemMode: ResolvedColorMode = systemDark ? "dark" : "light"
+  const resolvedMode = mode === "system" ? systemMode : mode
 
   const setMode = React.useCallback(
     (next: ColorMode) => {
       writeMode(storageKey, next)
-      setModeState(next)
+      setChosenMode(next)
     },
     [storageKey]
   )
 
   const toggleMode = React.useCallback(
-    () => setMode(opposite(resolve(mode))),
-    [mode, setMode]
+    () => setMode(opposite(resolvedMode)),
+    [resolvedMode, setMode]
   )
 
-  // put the resolved mode on <html>, and follow the OS while mode is `system`
+  // put the resolved mode on <html>, once the user's choice is known
   React.useEffect(() => {
-    const apply = () => {
-      const next = resolve(mode)
-      const resume = disableTransitionOnChange ? pauseTransitions() : null
-      const root = document.documentElement
-      root.classList.remove("light", "dark")
-      root.classList.add(next)
-      setResolvedMode(next)
-      resume?.()
-    }
-    apply()
-
-    if (mode !== "system") return undefined
-    const query = window.matchMedia(DARK_QUERY)
-    query.addEventListener("change", apply)
-    return () => query.removeEventListener("change", apply)
-  }, [mode, disableTransitionOnChange])
+    if (!hydrated) return
+    const { classList } = document.documentElement
+    if (classList.contains(resolvedMode) && !classList.contains(opposite(resolvedMode)))
+      return
+    const resume = disableTransitionOnChange ? pauseTransitions() : null
+    classList.remove("light", "dark")
+    classList.add(resolvedMode)
+    resume?.()
+  }, [hydrated, resolvedMode, disableTransitionOnChange])
 
   React.useEffect(() => {
     if (toggleKey === false) return undefined
@@ -156,11 +159,11 @@ export function ColorModeProvider({
   React.useEffect(() => {
     const onStorage = (event: StorageEvent) => {
       if (event.storageArea !== localStorage || event.key !== storageKey) return
-      setModeState(isColorMode(event.newValue) ? event.newValue : defaultMode)
+      setChosenMode(isColorMode(event.newValue) ? event.newValue : null)
     }
     window.addEventListener("storage", onStorage)
     return () => window.removeEventListener("storage", onStorage)
-  }, [defaultMode, storageKey])
+  }, [storageKey])
 
   const value = React.useMemo(
     () => ({ mode, resolvedMode, setMode, toggleMode }),

@@ -1,52 +1,118 @@
-shadcn M3E
-Copyright (c) 2026 Crysta1221, MIT License (see LICENSE)
+whatever-expressive-core
+Copyright (c) 2026 thawancomt, MIT License (see LICENSE)
 
-This project includes or is derived from the work below. Each project keeps its
-own license; the full texts are in the linked repositories.
+This project is derived from shadcn M3E and includes, or is derived from, the
+other work below. Each project keeps its own license. File names without a path
+are in src/ (compiled to dist/ in the npm package).
 
-Compose Material3 (androidx/androidx) - Apache License 2.0
-  https://github.com/androidx/androidx
-  Design tokens (color, shape, type, elevation, motion), component dimensions
-  and behavior (src/styles, src/lib/m3e/baseline.ts, most components).
 
-Material Web (material-components/material-web) - Apache License 2.0
-  https://github.com/material-components/material-web
-  The press ripple (src/components/m3e/ripple.tsx, src/styles/m3e.css).
+MIT LICENSE
+-----------
 
-material-components-android - Apache License 2.0
-  https://github.com/material-components/material-components-android
-  LoadingIndicator animator and drawing model (src/lib/m3e/shapes.ts), through
-  lnkiai/m3e-canvas.
+shadcn M3E (Crysta1221/shadcn-m3e)
+  Copyright (c) 2026 Crysta1221
+  https://github.com/Crysta1221/shadcn-m3e
+  The library this project started from: theming, surfaces, and design tokens.
 
-matraic/m3e - MIT License
+matraic/m3e
+  Copyright (c) 2025-2026 matraic
   https://github.com/matraic/m3e
   Pressed-state controller, shape library and clip-path sampling
-  (src/lib/m3e/shape-library.ts, shape.tsx), circular and linear progress
-  rendering, button group behavior. The shape outlines are (c) Google LLC.
+  (ripple.tsx, shape-library.ts), circular and linear progress styles
+  (m3e.css), button group behavior (use-standard-group.ts). The shape outlines are
+  (c) Google LLC.
 
-lnkiai/m3e-canvas - MIT License
+lnkiai/m3e-canvas
+  Copyright (c) 2026 lnkiai
   https://github.com/lnkiai/m3e-canvas
-  Loading indicator shapes and morph model (src/lib/m3e/shapes.ts).
+  Loading indicator shapes and morph model (shapes.ts).
 
-@material/material-color-utilities - Apache License 2.0
-  https://github.com/material-foundation/material-color-utilities
-  Dynamic color schemes (packages/m3e/src/lib/color.ts).
-
-shadcn/ui - MIT License
+shadcn/ui
+  Copyright (c) 2023 shadcn
   https://github.com/shadcn-ui/ui
-  The component APIs this library restyles, and the `@custom-variant`,
-  `no-scrollbar`, and `scroll-fade` CSS rules extracted into `src/variants.css`.
+  The semantic color tokens (m3e.css), and the `@custom-variant`,
+  `no-scrollbar`, and `scroll-fade` CSS rules (variants.css).
 
-m3e-canvas (lnkiai) - MIT License
-  https://github.com/lnkiai/m3e-canvas
-  Included as a git subtree in apps/canvas (the Playground). Its own LICENSE
-  and NOTICE (Apache-2.0 notices for the loading indicator and Google's
-  shape data) are kept in that directory.
 
-Material Symbols (Google) - Apache License 2.0, via Iconify
-  The bundled icon glyphs (packages/m3e/src/components/icon-data*.ts).
+APACHE LICENSE 2.0 (full text in licenses/Apache-2.0.txt)
+---------------------------------------------------------
 
-Google Sans Flex and JetBrains Mono - SIL Open Font License 1.1, via Fontsource
+Compose Material 3 (androidx/androidx)
+  Copyright The Android Open Source Project
+  https://github.com/androidx/androidx
+  Design tokens (color, shape, type, elevation, motion) and button group
+  behavior. Reimplemented in TypeScript and CSS (baseline.ts, m3e.css,
+  m3e.generated.css, use-standard-group.ts).
+
+Material Web (material-components/material-web)
+  Copyright Google LLC
+  https://github.com/material-components/material-web
+  The press ripple (ripple.tsx, m3e.css) and the linear progress animation.
+  Modified from the original.
+
+material-components-android
+  Copyright (C) 2024 The Android Open Source Project
+  https://github.com/material-components/material-components-android
+  LoadingIndicatorAnimatorDelegate.java and LoadingIndicatorDrawingDelegate.java,
+  ported to TypeScript (shapes.ts) through the two projects below.
+
+Aler1x/m3-loading-indicator
+  Copyright 2026 Alerix
+  https://github.com/Aler1x/m3-loading-indicator
+  The TypeScript adaptation of the Android loading indicator that
+  lnkiai/m3e-canvas follows.
+
+Material Design shape data
+  Copyright (C) 2024 Google LLC
+  https://m3.material.io/components/loading-indicator
+  SVG path data of the loading indicator shapes, through lnkiai/m3e-canvas.
+
+@material/material-color-utilities
+  Copyright Google LLC
+  https://github.com/material-foundation/material-color-utilities
+  Dynamic color schemes. The npm package bundles the library in
+  dist/material-color.js.
+
+Material Symbols
+  Copyright Google LLC
+  https://github.com/google/material-design-icons
+  The bundled icon glyphs (icon-data.ts), obtained through Iconify (https://iconify.design).
+
+
+LIBRARIES USED AS DEPENDENCIES
+------------------------------
+
+Installed from npm under their own licenses, not copied into this repository:
+Base UI, React, Tailwind CSS, tw-animate-css, cn, and Iconify, plus the
+typefaces Google Sans Flex (Copyright 2025 The Google Sans Flex Project Authors)
+and JetBrains Mono (Copyright 2020 The JetBrains Mono Project Authors), both
+under the SIL Open Font License 1.1 and obtained through Fontsource.
+
+
+MIT LICENSE TEXT
+----------------
+
+Applies to each project listed under "MIT License", with its own copyright
+line shown above.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
 
 Material Design is a trademark of Google LLC. This project is not affiliated
-with or endorsed by Google or shadcn/ui.
+with or endorsed by Google, shadcn/ui, or any project listed here.

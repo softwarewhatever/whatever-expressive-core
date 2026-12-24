@@ -1,8 +1,10 @@
+"use client"
+
 import * as React from "react"
 
-import { themeCss, type SchemeOptions } from "./color"
+import { themeCss, type SchemeOptions } from "./color.js"
 
-type M3ThemeScopeProps = React.ComponentProps<"div"> &
+type M3ThemeScopeProps = React.ComponentPropsWithoutRef<"div"> &
   Pick<SchemeOptions, "source" | "variant" | "contrast" | "spec" | "surfaceTint">
 
 /**
@@ -14,7 +16,7 @@ type M3ThemeScopeProps = React.ComponentProps<"div"> &
  * colors up; the shadcn aliases (`bg-background`, `bg-muted`) stay on the
  * page theme.
  */
-function M3ThemeScope({
+const M3ThemeScope = React.forwardRef<HTMLDivElement, M3ThemeScopeProps>(function M3ThemeScope({
   source,
   variant = "tonalSpot",
   contrast,
@@ -23,7 +25,7 @@ function M3ThemeScope({
   className,
   children,
   ...props
-}: M3ThemeScopeProps) {
+}, ref) {
   const id = "m3-scope-" + React.useId().replace(/[^a-zA-Z0-9]/g, "")
   const css = React.useMemo(
     () =>
@@ -36,6 +38,7 @@ function M3ThemeScope({
 
   return (
     <div
+      ref={ref}
       data-slot="theme-scope"
       data-surface="surface"
       className={[id, "bg-surface text-on-surface", className]
@@ -47,6 +50,6 @@ function M3ThemeScope({
       {children}
     </div>
   )
-}
+})
 
 export { M3ThemeScope }

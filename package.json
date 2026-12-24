@@ -20,23 +20,27 @@
     "dist",
     "LICENSE",
     "NOTICE",
+    "licenses",
     "README.md"
   ],
   "type": "module",
   "scripts": {
-    "build": "tsc -p tsconfig.build.json && node -e \"const fs=require('fs'),p=require('path'); for(const f of fs.readdirSync('src')) if(f.endsWith('.css')||f.endsWith('.mjs')) fs.copyFileSync(p.join('src',f), p.join('dist',f));\"",
+    "build": "node scripts/build.mjs",
     "typecheck": "tsc --noEmit",
     "gen:surfaces": "node scripts/surfaces.mjs",
     "check:contrast": "node scripts/contrast.mjs",
     "prepublishOnly": "pnpm build"
   },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
+      "default": "./dist/index.js"
     },
     "./styles.css": "./dist/styles.css",
-    "./eslint": "./dist/eslint.mjs"
+    "./eslint": "./dist/eslint.mjs",
+    "./package.json": "./package.json"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
