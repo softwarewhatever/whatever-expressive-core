@@ -1,5 +1,5 @@
 {
-  "name": "@m3e/core",
+  "name": "whatever-expressive",
   "version": "0.1.0",
   "description": "Material 3 Expressive deterministic core: dynamic color engine, adaptive surfaces, design tokens, theme provider, and ESLint rules.",
   "license": "MIT",

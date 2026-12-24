@@ -1,4 +1,4 @@
-// Single public entry point for @m3e/core
+// Single public entry point for whatever-expressive
 
 export { M3eProvider, type M3eProviderProps } from "./m3e-provider"
 export {
